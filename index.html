@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍💼 わちょんのExcel運用スッキリさん！</title>
+    
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+    <!-- Generator Scripts -->
+    <script src="js/generators/batch-generator.js"></script>
+    <script src="js/generators/csv-generator.js"></script>
+    
+    <!-- Sheet Scripts -->
+    <script src="js/sheets/sheet-table.js"></script>
+    <script src="js/sheets/sheet-summary.js"></script>
+    <script src="js/sheets/sheet-calc.js"></script>
+    <script src="js/sheets/sheet-invoice.js"></script>
+    <script src="js/sheets/sheet-data.js"></script>
+    <script src="js/sheets/sheet-manual.js"></script>
+    <script src="js/sheets/sheet-macro.js"></script>
+    <script src="js/sheets/sheet-main.js"></script>
+    
+    <!-- Macro Scripts -->
+    <script src="js/macros/macro-basic.js"></script>
+    <script src="js/macros/macro-backup.js"></script>
+    <script src="js/macros/macro-data-update.js"></script>
+
+    <!-- 新しいマクロ（拡張例） -->
+    <script src="js/macros/macro-toc.js"></script>
+    <script src="js/macros/macro-pdf-selected.js"></script>
+    <script src="js/macros/macro-columns-sum.js"></script>
+    <script src="js/macros/macro-columns-average.js"></script>
+    <script src="js/macros/macro-columns-proportion.js"></script>
+    <script src="js/macros/macro-columns-master.js"></script>
+    <script src="js/macros/macro-pivot-slicer.js"></script>
+    
+    <!-- Main UI Script -->
+    <script src="js/ui/script.js" defer></script>
+</head>
+<body>
+    <div class="ai-excel-generator">
+        <div class="main-container">
+            <div class="header-container">
+                <div class="header-left">
+                    <h1><span class="author">わちょんの</span>「<span class="excel-title">Excel運用スッキリ！フォルダ作成ツール</span>」</h1>
+                </div>
+                <div class="header-right">
+                    <button id="compactGenerateBtn" class="compact-generate-btn" disabled>
+                        🚀フォルダ作成！
+                    </button>
+                </div>
+            </div>
+            <div class="description">
+                <p> Excel運用が超スッキリするプロジェクトフォルダを一発で作成します！</p>
+                <p>初心者さんや面倒くさがりさんがやってしまいがちな『Excel運用のカオス化』を未然に防ぎます！</p>
+                <ul>
+                    <li>必要なシート・マクロを選択→フォルダ生成→setup.cmdを実行するだけ！</li>
+                    <li>人間にもAIにもやさしい！マニュアル付きExcel運用プロジェクトフォルダの完成！</li>
+                </ul>
+            </div>
+            <div class="section-container">
+                <!-- シート選択 -->
+                <div class="section-card">
+                    <h2 class="section-title">📋シートを選択！</h2>
+                    <div class="sheet-selection-area">
+                        <div class="sheet-checkbox-grid">
+
+                            <label class="sheet-checkbox-item">
+                                <input type="checkbox" id="sheet-data" value="data" checked>
+                                <span class="checkmark">📚</span>
+                                <div class="sheet-info">
+                                    <h4>サンプルデータ</h4>
+                                    <p>※必ずチェック！</p>
+                                </div>
+                            </label>
+
+                            <label class="sheet-checkbox-item">
+                                <input type="checkbox" id="sheet-table" value="table">
+                                <span class="checkmark">📊</span>
+                                <div class="sheet-info">
+                                    <h4>表※メンテ中</h4>
+                                    <p>データ入力・管理用の基本表</p>
+                                </div>
+                            </label>
+                            
+                            <label class="sheet-checkbox-item">
+                                <input type="checkbox" id="sheet-summary" value="summary">
+                                <span class="checkmark">📝</span>
+                                <div class="sheet-info">
+                                    <h4>サマリ※メンテ中</h4>
+                                    <p>アウトプット用シート</p>
+                                </div>
+                            </label>
+                            
+                            <label class="sheet-checkbox-item">
+                                <input type="checkbox" id="sheet-calc" value="calc">
+                                <span class="checkmark">🧮</span>
+                                <div class="sheet-info">
+                                    <h4>計算※メンテ中</h4>
+                                    <p>複雑な計算処理用のシート</p>
+                                </div>
+                            </label>
+                            
+                            <label class="sheet-checkbox-item">
+                                <input type="checkbox" id="sheet-invoice" value="invoice">
+                                <span class="checkmark">💰</span>
+                                <div class="sheet-info">
+                                    <h4>請求書※メンテ中</h4>
+                                    <p>請求書作成用のテンプレート</p>
+                                </div>
+                            </label>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- マクロ選択 -->
+                <div class="section-card">
+                    <h2 class="section-title">⚙️便利マクロを選択！</h2>
+                    <div class="macro-selection-area">
+                        <div class="macro-checkbox-grid">
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-data-update" value="data_update" checked>
+                                <span class="checkmark">🔄</span>
+                                <div class="macro-info">
+                                    <h4>データ更新</h4>
+                                    <p>※必ずチェック！</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-backup" value="backup" checked>
+                                <span class="checkmark">💾</span>
+                                <div class="macro-info">
+                                    <h4>バックアップ</h4>
+                                    <p>※必ずチェック！</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-pivot_slicer" value="pivot_slicer">
+                                <span class="checkmark">📊</span>
+                                <div class="macro-info">
+                                    <h4>ピボット+スライサー</h4>
+                                    <p>ピボットテーブル+スライサーシート作成</p>
+                                </div>
+                            </label>
+
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-columns_sum" value="columns_sum">
+                                <span class="checkmark">🔢</span>
+                                <div class="macro-info">
+                                    <h4>各列合計</h4>
+                                    <p>指定範囲の各列でデータを集計</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-columns_average" value="columns_average">
+                                <span class="checkmark">📊</span>
+                                <div class="macro-info">
+                                    <h4>各列平均</h4>
+                                    <p>指定範囲の各列でデータの平均を計算</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-columns_proportion" value="columns_proportion">
+                                <span class="checkmark">📈</span>
+                                <div class="macro-info">
+                                    <h4>各列構成比</h4>
+                                    <p>指定範囲の各列でデータの構成比（割合）を計算</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-columns_master" value="columns_master">
+                                <span class="checkmark">🎯</span>
+                                <div class="macro-info">
+                                    <h4>各列マスタ</h4>
+                                    <p>指定範囲の各列でマスタデータを作成</p>
+                                </div>
+                            </label>                            
+
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-toc" value="toc">
+                                <span class="checkmark">📋</span>
+                                <div class="macro-info">
+                                    <h4>目次作成</h4>
+                                    <p>全シートの目次を自動作成</p>
+                                </div>
+                            </label>
+                            
+                            <label class="macro-checkbox-item">
+                                <input type="checkbox" id="macro-pdf-selected" value="pdf_selected">
+                                <span class="checkmark">📄</span>
+                                <div class="macro-info">
+                                    <h4>選択シートPDF化</h4>
+                                    <p>選択したシートのみPDF出力</p>
+                                </div>
+                            </label>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 要望入力 -->
+                <div class="section-card">
+                    <h2 class="section-title">🤖AIマクロ追加！</h2>
+                    <h4 class="section-title2">GPTに頼んだマクロをFMTに埋めるよ！<br>(※動作は保証しないよ)</h4>
+                    <!-- AI使用設定 -->
+                    <div class="api-settings">
+                        
+                        <div class="ai-checkbox-container">
+                            <label class="ai-checkbox-label">
+                                <input type="checkbox" id="useAICheckbox" style="margin-right: 12px; transform: scale(1.3); accent-color: #3b82f6;">
+                                AI機能を使用する
+                            </label>
+                            <div class="ai-checkbox-description">
+                                使うにはOpenAIのAPIキーを準備してね！
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <textarea id="aiPrompt" class="ai-textarea"
+                              placeholder="例：「サマリ」シートのみ値で別ファイルとして保存するマクロを追加して！"></textarea>
+                    
+                    <!-- AIマクロ追加実行ボタン -->
+                    <button id="analyzeDataBtn" class="generate-btn" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;" disabled>
+                        🤖 AIマクロ追加
+                    </button>
+                    
+                    <!-- OpenAI API設定 -->
+                    <div id="apiKeySection" class="api-key-subsection" style="margin-top: 20px;">
+                        <h5>🔑 OpenAI API設定</h5>
+                        <input type="password" id="apiKeyInput" class="api-key-input" placeholder="OpenAI APIキーを入力" tabindex="0" autocomplete="off">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 12px;">
+                            <button id="saveApiKey" class="api-btn">保存</button>
+                            <button id="removeApiKey" class="api-btn remove">削除</button>
+                            <span id="apiStatus" style="margin-left: 10px; font-weight: 500;"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- AI提案セクション -->
+                    <div id="aiSuggestions" class="ai-response" style="background: rgba(59, 130, 246, 0.05); color: #e2e8f0; display: none;">
+                        <h4 style="color: #e2e8f0;">🤖 AIマクロ提案</h4>
+                        <div id="aiSuggestionsContent" class="ai-response-content" style="background: rgba(0, 0, 0, 0.3); color: #e2e8f0;"></div>
+                    </div>
+
+                    <div id="aiResponse" class="ai-response" style="background: rgba(59, 130, 246, 0.05); color: #e2e8f0;">
+                        <h4 style="color: #e2e8f0;">VBAマクロコード</h4>
+                        <div id="aiResponseContent" class="ai-response-content" style="background: rgba(0, 0, 0, 0.3); color: #e2e8f0;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+</html>
